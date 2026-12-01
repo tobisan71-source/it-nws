@@ -56,6 +56,16 @@ export function Footer() {
                 </Link>
               </li>
               <li>
+                <Link href="/leistungen/lokale-ki" className="hover:text-teal-400">
+                  Lokale KI
+                </Link>
+              </li>
+              <li>
+                <Link href="/leistungen/sicherheit-privatkunden" className="hover:text-teal-400">
+                  Sicherheit Privatkunden
+                </Link>
+              </li>
+              <li>
                 <Link href="/leistungen/microsoft-365" className="hover:text-teal-400">
                   Microsoft 365
                 </Link>

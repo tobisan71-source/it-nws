@@ -6,7 +6,7 @@ import { CtaBand } from "@/components/CtaBand";
 export const metadata: Metadata = {
   title: "PC-Service für Privatkunden",
   description:
-    "PC und Notebook einrichten, Datenübertragung, Diagnose, SSD-Upgrade, Datenrettung und Backup — persönlicher Service für Privatkunden in Therwil, Basel und der Nordwestschweiz.",
+    "PC und Notebook einrichten, Sicherheit zu Hause, lokale KI, Datenübertragung, Diagnose und Backup — persönlicher Service für Privatkunden in Therwil, Basel und der Nordwestschweiz.",
 };
 
 const points = [
@@ -34,6 +34,14 @@ const points = [
     title: "Backup, das greift",
     text: "Sicherung, die Sie verstehen und im Ernstfall wiederherstellen können — ergänzend zur Cloud.",
   },
+  {
+    title: "Sicherheit für Zuhause",
+    text: "Geräte, Phishing, Updates, WLAN und Konto-Hygiene — Alltagsschutz ohne Konzern-Checkliste.",
+  },
+  {
+    title: "Lokale KI auf Wunsch",
+    text: "Assistenten und Modelle auf PC oder NAS einrichten und betreuen — mit mehr Kontrolle über Ihre Daten.",
+  },
 ];
 
 export default function PrivatkundenPage() {
@@ -42,7 +50,7 @@ export default function PrivatkundenPage() {
       <PageHero
         eyebrow="Privatkunden · Therwil · Basel"
         title="IT-Hilfe, der Sie vertrauen können"
-        lead="Kein PC-Shop-Druck, keine Hotline. Einrichten, Datenübertragung, Diagnose, SSD, Datenrettung und Backup — persönlich in der Nordwestschweiz."
+        lead="Kein PC-Shop-Druck, keine Hotline. Einrichten, Datenübertragung, Diagnose, Sicherheit zu Hause, lokale KI und Backup — persönlich in der Nordwestschweiz."
       />
 
       <section className="border-b border-white/10 bg-navy-800">
@@ -66,6 +74,12 @@ export default function PrivatkundenPage() {
               direkt mit der Person, die Ihre IT betreut.
             </p>
             <div className="mt-6 flex flex-wrap gap-3">
+              <Link href="/leistungen/sicherheit-privatkunden" className="btn-secondary">
+                Sicherheit für Privatkunden
+              </Link>
+              <Link href="/leistungen/lokale-ki" className="btn-secondary">
+                Lokale KI
+              </Link>
               <Link href="/pc-reparatur-therwil" className="btn-secondary">
                 PC-Reparatur Therwil
               </Link>

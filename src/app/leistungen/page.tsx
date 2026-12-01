@@ -3,6 +3,7 @@ import Link from "next/link";
 import { PageHero } from "@/components/PageHero";
 import { CtaBand } from "@/components/CtaBand";
 import {
+  IconAi,
   IconDesktop,
   IconGamepad,
   IconGlobe,
@@ -11,12 +12,13 @@ import {
   IconLaptop,
   IconMail,
   IconServer,
+  IconShield,
 } from "@/components/ServiceIcons";
 
 export const metadata: Metadata = {
   title: "Leistungen: IT-Support, Backup & mehr",
   description:
-    "Alle Leistungen von IT NWS: IT-Support, Remote-Hilfe, Backup, Cyber Security, Microsoft 365, Geräte und Web — persönlich aus Therwil und der Nordwestschweiz.",
+    "Alle Leistungen von IT NWS: IT-Support, Remote-Hilfe, Backup, Cyber Security, lokale KI, Sicherheit für Privatkunden, Microsoft 365, Geräte und Web — persönlich aus Therwil und der Nordwestschweiz.",
 };
 
 const deviceCards = [
@@ -67,6 +69,18 @@ const deviceCards = [
     title: "Gaming-PCs",
     text: "Beratung, Zusammenstellung und Support nach Mass.",
     icon: IconGamepad,
+  },
+  {
+    id: "lokale-ki",
+    title: "Lokale KI",
+    text: "Assistenten und Modelle auf PC oder NAS einrichten und betreuen — mit mehr Kontrolle über Ihre Daten.",
+    icon: IconAi,
+  },
+  {
+    id: "sicherheit-privatkunden",
+    title: "Sicherheit Privatkunden",
+    text: "Geräte, Backup, Phishing, Updates und WLAN für Zuhause — verständlich und ohne Konzern-Overhead.",
+    icon: IconShield,
   },
 ];
 
@@ -191,6 +205,36 @@ const deviceDetails = [
     secondaryHref: "/gaming-pcs-nordwestschweiz",
     secondaryLabel: "Mehr erfahren",
   },
+  {
+    id: "lokale-ki",
+    eyebrow: "KI · Lokal · Betreuung",
+    title: "Lokale KI einrichten und verwalten",
+    lead: "Private Assistenten und Modelle auf PC oder NAS: wir richten ein, sichern, aktualisieren und bleiben erreichbar — mehr Kontrolle über Daten, ohne Cloud-Zwang.",
+    points: [
+      "Passende Lösung für PC, Notebook oder NAS",
+      "Installation, Konfiguration und nachvollziehbare Übergabe",
+      "Backup und Updates mitdenken",
+      "Persönlicher Support, wenn etwas hakt",
+    ],
+    cta: "Beratung anfragen",
+    secondaryHref: "/leistungen/lokale-ki",
+    secondaryLabel: "Lokale KI im Detail",
+  },
+  {
+    id: "sicherheit-privatkunden",
+    eyebrow: "Privat · Alltagsschutz",
+    title: "Sicherheit für Privatkunden",
+    lead: "Schutz für Zuhause: Geräte, Backup, Phishing, Updates, WLAN und Konten — praxisnah und verständlich, kein Enterprise-SOC.",
+    points: [
+      "Geräte und Updates im Blick",
+      "Backup, das Sie verstehen",
+      "Phishing und Konto-Hygiene ohne Panik",
+      "WLAN und Router mit sinnvollen Grundeinstellungen",
+    ],
+    cta: "Beratung anfragen",
+    secondaryHref: "/leistungen/sicherheit-privatkunden",
+    secondaryLabel: "Sicherheit im Detail",
+  },
 ];
 
 const kmuServices = [
@@ -236,12 +280,31 @@ const kmuServices = [
       "Arbeitsplätze, die dem Betrieb dienen",
     ],
   },
+  {
+    href: "/leistungen/lokale-ki",
+    title: "Lokale KI",
+    points: [
+      "Assistenten und Modelle auf PC oder NAS",
+      "Einrichtung, Backup und Updates",
+      "Mehr Kontrolle über Ihre Daten",
+    ],
+  },
+  {
+    href: "/leistungen/sicherheit-privatkunden",
+    title: "Sicherheit für Privatkunden",
+    points: [
+      "Geräte, Backup und Phishing für Zuhause",
+      "WLAN, Updates und Konto-Hygiene",
+      "Verständlich statt Konzern-Checkliste",
+    ],
+  },
 ];
 
 const otherServices = [
   {
     id: "pc-service",
     title: "PC-Service",
+    href: "/privatkunden",
     points: [
       "Reparieren statt wegwerfen",
       "Setup neuer Geräte",
@@ -251,11 +314,13 @@ const otherServices = [
   {
     id: "gaming",
     title: "Gaming-PCs",
+    href: "/leistungen#gaming-pcs",
     points: ["Zusammenstellung nach Mass", "Optimierung", "Support bei Problemen"],
   },
   {
     id: "webseiten",
     title: "Webseiten & Hosting",
+    href: "/leistungen#webseitenbetreuung",
     points: [
       "Firmen-, Vereins- und Privatseiten",
       "Wartung",
@@ -271,18 +336,18 @@ export default function LeistungenPage() {
       <PageHero
         eyebrow="Leistungen · Nordwestschweiz"
         title="IT-Lösungen, die den Betrieb schützen"
-        lead="Von Support und Backup bis Microsoft 365, Geräte und passende Arbeitsplätze — klar, persönlich und aus Therwil / Basel-Landschaft. Nicht alles möglich, sondern das, was Sie wirklich brauchen."
+        lead="Von Support und Backup über lokale KI und Sicherheit für Privatkunden bis Microsoft 365 und Geräte — klar, persönlich und aus Therwil / Basel-Landschaft. Nicht alles möglich, sondern das, was Sie wirklich brauchen."
       />
 
       <section className="border-b border-white/10 bg-navy-800">
         <div className="container-narrow section-pad">
           <p className="eyebrow">Geräte & Services</p>
           <h2 className="mt-3 max-w-2xl font-display text-3xl font-bold text-white sm:text-4xl">
-            Geräte, Hosting, Server & Web
+            Geräte, Hosting, lokale KI & Alltagsschutz
           </h2>
           <p className="mt-4 max-w-2xl text-slate-300">
             Wir verkaufen nichts von der Stange. Wir beraten, richten ein und bleiben erreichbar —
-            für Geräte ebenso wie für Hosting, Server, Webseitenbetreuung und E-Mail.
+            für Geräte, Hosting, Server, Web, lokale KI und Sicherheit zu Hause.
           </p>
           <div className="mt-12 grid gap-5 sm:grid-cols-2">
             {deviceCards.map((item) => {
@@ -351,13 +416,13 @@ export default function LeistungenPage() {
 
       <section className="border-b border-white/10 bg-navy-800">
         <div className="container-narrow section-pad">
-          <p className="eyebrow">Für KMU</p>
+          <p className="eyebrow">Leistungen im Detail</p>
           <h2 className="mt-3 font-display text-2xl font-bold text-white sm:text-3xl">
             Dienstleistungen mit Problem → Nutzen
           </h2>
           <p className="mt-3 max-w-2xl text-sm leading-relaxed text-slate-400">
-            Ausführliche Seiten mit typischen Problemen, Risiken, Nutzen und FAQ — damit Sie
-            in Ruhe vergleichen können.
+            Ausführliche Seiten mit typischen Problemen, Risiken, Nutzen und FAQ — für KMU und
+            Privatkunden, damit Sie in Ruhe vergleichen können.
           </p>
           <div className="mt-10 grid gap-8 sm:grid-cols-2 lg:grid-cols-3">
             {kmuServices.map((service) => (
@@ -392,12 +457,15 @@ export default function LeistungenPage() {
           </h2>
           <div className="mt-10 grid gap-8 sm:grid-cols-2 lg:grid-cols-3">
             {otherServices.map((service) => (
-              <article
+              <Link
                 id={service.id}
                 key={service.title}
-                className="scroll-mt-28 rounded-lg border border-white/10 bg-white/[0.03] p-6 transition hover:border-teal-500/40"
+                href={service.href}
+                className="group scroll-mt-28 rounded-lg border border-white/10 bg-white/[0.03] p-6 transition hover:border-teal-500/40"
               >
-                <h3 className="font-display text-xl font-semibold text-white">{service.title}</h3>
+                <h3 className="font-display text-xl font-semibold text-white group-hover:text-teal-400">
+                  {service.title}
+                </h3>
                 <ul className="mt-4 space-y-2">
                   {service.points.map((point) => (
                     <li key={point} className="flex gap-2 text-sm text-slate-300">
@@ -406,7 +474,8 @@ export default function LeistungenPage() {
                     </li>
                   ))}
                 </ul>
-              </article>
+                <p className="mt-5 text-sm font-medium text-teal-400">Mehr erfahren →</p>
+              </Link>
             ))}
           </div>
 
