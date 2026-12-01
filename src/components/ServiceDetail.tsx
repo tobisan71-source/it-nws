@@ -10,8 +10,12 @@ export type ServiceDetailContent = {
   lead: string;
   intro: string[];
   problems: string[];
+  /** Default: «Was KMU im Alltag oft erleben» */
+  problemsHeading?: string;
   risks: string[];
   solution: string;
+  /** Default: «Was sich für Ihren Betrieb ändert» */
+  solutionHeading?: string;
   solutionPoints?: string[];
   benefits: { title: string; text: string }[];
   topics?: { title: string; text: string }[];
@@ -21,6 +25,8 @@ export type ServiceDetailContent = {
   ctaSecondaryLabel?: string;
   ctaSecondaryHref?: string;
   ctaNote?: string;
+  /** Default: Betrieb-fokussierter CTA-Satz */
+  ctaLead?: string;
 };
 
 type Props = {
@@ -34,8 +40,10 @@ export function ServiceDetail({ content }: Props) {
     lead,
     intro,
     problems,
+    problemsHeading = "Was KMU im Alltag oft erleben",
     risks,
     solution,
+    solutionHeading = "Was sich für Ihren Betrieb ändert",
     solutionPoints,
     benefits,
     topics,
@@ -45,6 +53,7 @@ export function ServiceDetail({ content }: Props) {
     ctaSecondaryLabel = `Anrufen: ${CONTACT_PHONE_DISPLAY}`,
     ctaSecondaryHref = CONTACT_PHONE_TEL,
     ctaNote = "Persönlich statt Hotline · Antwort in der Regel 1 Werktag · Nordwestschweiz",
+    ctaLead = "Ohne Verkaufsdruck — wir klären den nächsten sinnvollen Schritt für Ihren Betrieb.",
   } = content;
 
   return (
@@ -68,7 +77,7 @@ export function ServiceDetail({ content }: Props) {
           <div>
             <p className="eyebrow">Typische Probleme</p>
             <h2 className="mt-3 font-display text-2xl font-bold text-white sm:text-3xl">
-              Was KMU im Alltag oft erleben
+              {problemsHeading}
             </h2>
             <ul className="mt-8 space-y-4">
               {problems.map((item) => (
@@ -106,7 +115,7 @@ export function ServiceDetail({ content }: Props) {
         <div className="container-narrow section-pad">
           <p className="eyebrow">Lösung als Ergebnis</p>
           <h2 className="mt-3 max-w-3xl font-display text-2xl font-bold text-white sm:text-3xl">
-            Was sich für Ihren Betrieb ändert
+            {solutionHeading}
           </h2>
           <p className="mt-4 max-w-3xl text-base leading-relaxed text-slate-300">{solution}</p>
           {solutionPoints && solutionPoints.length > 0 && (
@@ -185,9 +194,7 @@ export function ServiceDetail({ content }: Props) {
           <h2 className="font-display text-3xl font-bold text-white sm:text-4xl">
             Nächster Schritt
           </h2>
-          <p className="mx-auto mt-4 max-w-xl text-slate-300">
-            Ohne Verkaufsdruck — wir klären den nächsten sinnvollen Schritt für Ihren Betrieb.
-          </p>
+          <p className="mx-auto mt-4 max-w-xl text-slate-300">{ctaLead}</p>
           <div className="mt-8 flex flex-wrap justify-center gap-3">
             <Link href={ctaHref} className="btn-primary">
               {ctaLabel}

@@ -6,7 +6,7 @@ import { CtaBand } from "@/components/CtaBand";
 export const metadata: Metadata = {
   title: "IT für KMU in der Nordwestschweiz",
   description:
-    "IT-Betreuung für KMU und Vereine in Therwil, Basel und der Nordwestschweiz: Support, Backup, Cyber Security, Microsoft 365 und Arbeitsplätze — ein Ansprechpartner statt Hotline.",
+    "IT-Betreuung für KMU und Vereine in Therwil, Basel und der Nordwestschweiz: Support, Backup, Cyber Security, lokale KI, Microsoft 365 und Arbeitsplätze — ein Ansprechpartner statt Hotline.",
 };
 
 const situations = [
@@ -72,6 +72,14 @@ const services = [
     benefit:
       "Passende Empfehlung, Beschaffung und Einrichtung — Migration mit weniger Stillstand, damit Arbeitsplätze dem Betrieb dienen.",
     cta: "Hardware im Detail",
+  },
+  {
+    href: "/leistungen/lokale-ki",
+    title: "Lokale KI",
+    problem: "KI soll helfen — aber nicht alles in die Cloud schicken, und niemand hat Zeit für Bastel-Setups.",
+    benefit:
+      "Assistenten und Modelle auf PC oder NAS: eingerichtet, gesichert und betreut — mit mehr Kontrolle über Betriebs- und Kundendaten.",
+    cta: "Lokale KI im Detail",
   },
 ];
 

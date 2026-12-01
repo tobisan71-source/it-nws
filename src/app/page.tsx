@@ -4,6 +4,7 @@ import { HeroVisual } from "@/components/HeroVisual";
 import { CtaBand } from "@/components/CtaBand";
 import { TobiasPortrait } from "@/components/TobiasPortrait";
 import {
+  IconAi,
   IconBuilding,
   IconDesktop,
   IconGamepad,
@@ -14,6 +15,7 @@ import {
   IconLaptop,
   IconMail,
   IconServer,
+  IconShield,
 } from "@/components/ServiceIcons";
 import { OWNER_NAME } from "@/lib/site";
 
@@ -79,12 +81,24 @@ const deviceCards = [
     href: "/leistungen#gaming-pcs",
     icon: IconGamepad,
   },
+  {
+    title: "Lokale KI",
+    text: "Assistenten und Modelle auf PC oder NAS einrichten und betreuen — mit mehr Kontrolle über Ihre Daten.",
+    href: "/leistungen#lokale-ki",
+    icon: IconAi,
+  },
+  {
+    title: "Sicherheit Privatkunden",
+    text: "Geräte, Backup, Phishing, Updates und WLAN für Zuhause — verständlich und ohne Konzern-Overhead.",
+    href: "/leistungen#sicherheit-privatkunden",
+    icon: IconShield,
+  },
 ];
 
 const leistungen = [
   {
     title: "Privatkunden",
-    text: "PC einrichten, Datenübertragung, Diagnose, SSD, Datenrettung und Backup — verständlich und persönlich.",
+    text: "PC einrichten, Sicherheit zu Hause, lokale KI, Diagnose und Backup — verständlich und persönlich.",
     href: "/privatkunden",
     icon: IconHome,
   },
@@ -209,11 +223,11 @@ export default function HomePage() {
         <div className="container-narrow section-pad">
           <p className="eyebrow">Geräte & Services</p>
           <h2 className="mt-3 max-w-2xl font-display text-3xl font-bold text-white sm:text-4xl">
-            Geräte, Hosting & persönliche Beratung
+            Geräte, Hosting, lokale KI & Alltagsschutz
           </h2>
           <p className="mt-4 max-w-2xl text-slate-300">
-            Notebooks & Tablets, Arbeitsplätze, Hardware & Komponenten und Gaming-PCs — plus Hosting,
-            Server, Webseitenbetreuung und E-Mail. Beratung, Einrichtung und Support, kein Angebot von der Stange.
+            Notebooks, Arbeitsplätze, Hardware und Gaming-PCs — plus Hosting, Server, Web, E-Mail,
+            lokale KI und Sicherheit für Privatkunden. Beratung, Einrichtung und Support, kein Angebot von der Stange.
           </p>
           <div className="mt-12 grid gap-5 sm:grid-cols-2">
             {deviceCards.map((item) => {
@@ -295,15 +309,15 @@ export default function HomePage() {
             Wenn der PC hakt — oder die Daten zählen
           </h2>
           <p className="mt-4 max-w-2xl text-slate-300">
-            Einrichten, Datenübertragung, Diagnose, SSD-Upgrade, Datenrettung und Backup:
+            Einrichten, Sicherheit zu Hause, lokale KI, Diagnose, Datenrettung und Backup:
             klare Hilfe für den Alltag in Therwil, Basel und der Region.
           </p>
           <ul className="mt-10 grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
             {[
               "PC & Laptop einrichten",
               "Datenübertragung auf neue Geräte",
-              "Diagnose bei Störungen",
-              "SSD-Upgrade & Performance",
+              "Sicherheit für Zuhause",
+              "Lokale KI auf PC oder NAS",
               "Datenrettung nach Defekt",
               "Backup, das Sie verstehen",
             ].map((item) => (
